@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Products — HomeStyle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">HomeStyle</a>
+      <nav class="nav" id="mainNav">
+        <a href="products.html?category=living">Living Room</a>
+        <a href="products.html?category=bedroom">Bedroom</a>
+        <a href="products.html?category=dining">Dining</a>
+        <a href="products.html?category=outdoor">Outdoor</a>
+        <a href="products.html" class="active">All Products</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="cart-link" aria-label="Cart">
+          <span class="cart-count-badge" id="cartCount">0</span> 🛒
+        </a>
+        <button class="menu-toggle" aria-label="Toggle menu" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters">
+      <div class="filters-row">
+        <div class="filter-group">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Sofa, table, bed..." />
+        </div>
+        <div class="filter-group">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="">All</option>
+            <option value="living">Living Room</option>
+            <option value="bedroom">Bedroom</option>
+            <option value="dining">Dining</option>
+            <option value="outdoor">Outdoor</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="product-grid" id="productsGrid">
+        <!-- Injected by JS -->
+      </div>
+      <div id="emptyState" class="empty-state" hidden>
+        <p>No products match your filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2025 HomeStyle. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeader();
+      initProductsPage();
+    });
+  </script>
+</body>
+</html>
